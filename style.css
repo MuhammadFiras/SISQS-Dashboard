@@ -1,0 +1,251 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    display: flex;
+}
+
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+    background: #0f172a;
+    color: white;
+    padding: 28px 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.sidebar p {
+    color: #94a3b8;
+    margin-bottom: 35px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 13px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.sidebar nav a:hover {
+    background: #1e293b;
+    color: white;
+}
+
+#connection {
+    margin-top: 40px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #7f1d1d;
+    text-align: center;
+    font-size: 13px;
+}
+
+main {
+    margin-left: 230px;
+    padding: 35px;
+    width: calc(100% - 230px);
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #64748b;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+section > h2 {
+    margin-bottom: 15px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0000000a;
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 25px;
+    color: #0f766e;
+}
+
+.controls button {
+    border: none;
+    padding: 12px 18px;
+    margin: 8px 8px 0 0;
+    border-radius: 7px;
+    cursor: pointer;
+    color: white;
+    background: #0f766e;
+}
+
+.controls button:last-child {
+    background: #475569;
+}
+
+.controls button:hover {
+    opacity: 0.85;
+}
+
+#messageList {
+    margin-top: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.message {
+    padding: 10px;
+    margin: 8px 0;
+    background: #f1f5f9;
+    border-left: 4px solid #0f766e;
+    border-radius: 5px;
+}
+
+canvas {
+    max-height: 300px;
+}
+
+@media (max-width: 750px) {
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar nav a {
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    #connection {
+        margin-top: 15px;
+    }
+
+    main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+.message {
+    padding: 15px;
+    margin: 10px 0;
+    background: #f8fafc;
+    border-left: 5px solid #0f766e;
+    border-radius: 7px;
+}
+
+.message strong {
+    display: block;
+    color: #0f766e;
+    margin-bottom: 7px;
+    font-size: 13px;
+}
+
+.message p {
+    color: #334155;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    margin: 15px 0 10px;
+    overflow: hidden;
+}
+
+#batteryProgress {
+    width: 0%;
+    height: 100%;
+    background: #16a34a;
+    border-radius: 20px;
+    transition: width 0.4s ease, background 0.4s ease;
+}
+
+.card small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+#history {
+    min-height: 400px;
+}
+
+#history canvas {
+    width: 100%;
+    height: 320px !important;
+}
+
+#electricityTariff {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#electricityTariff:focus {
+    outline: 2px solid #0f766e;
+    border-color: #0f766e;
+}
+
+#systemSummary p {
+    padding: 12px;
+    margin: 8px 0;
+    background: #f8fafc;
+    border-radius: 7px;
+    color: #334155;
+    line-height: 1.5;
+}
+
+#lastUpdate {
+    font-size: 12px;
+    color: #64748b !important;
+}

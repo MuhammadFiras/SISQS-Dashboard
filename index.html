@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISQS Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>SISQS</h2>
+        <p>Smart IoT System</p>
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#environment">Environment</a>
+            <a href="#history">Energy History</a>
+            <a href="#alerts">Alerts</a>
+        </nav>
+        <div id="connection">Disconnected</div>
+    </div>
+
+    <main>
+        <header>
+            <h1>Dashboard Overview</h1>
+            <p>Household Energy Monitoring System</p>
+        </header>
+
+        <section class="cards" id="overview">
+            <div class="card"><p>Household Power</p><h2 id="householdPower">-- W</h2></div>
+            <div class="card"><p>Appliance Power</p><h2 id="appliancePower">-- W</h2></div>
+            <div class="card">
+                <p>Battery State of Charge</p>
+                <h2 id="batterySoc">-- %</h2>
+                <div class="progress-bar">
+                    <div id="batteryProgress"></div>
+                </div>
+                <small id="batteryStatus">Waiting for data...</small>
+            </div>            
+            <div class="card"><p>Energy Usage</p><h2 id="energyUsage">-- Wh</h2></div>
+            <div class="card">
+                <p>Estimated Electricity Cost</p>
+                <h2 id="electricityCost">Rp 0</h2>
+                <small>Based on current session consumption</small>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Electricity Tariff Settings</h2>
+            <p>Set your electricity tariff per kWh.</p>
+            <input
+                type="number"
+                id="electricityTariff"
+                value="0"
+                min="0"
+                placeholder="Enter tariff (Rp/kWh)"
+            >
+            <small>Enter the applicable tariff for your electricity subscription.</small>
+        </section>
+
+        <section id="environment">
+            <h2>Environmental Monitoring</h2>
+            <div class="cards">
+                <div class="card"><p>Temperature</p><h2 id="temperature">-- °C</h2></div>
+                <div class="card"><p>Humidity</p><h2 id="humidity">-- %</h2></div>
+                <div class="card"><p>Light (ADC)</p><h2 id="lightLevel">--</h2></div>
+                <div class="card"><p>Motion</p><h2 id="motion">--</h2></div>
+                <div class="card">
+                    <p>Environmental Status</p>
+                    <h2 id="environmentStatus">--</h2>
+                    <small id="environmentDescription">Waiting for data...</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>System Status</h2>
+            <p>Saving Mode: <strong id="savingMode">--</strong></p>
+            <p>Relay: <strong id="relayStatus">--</strong></p>
+            <p>Electricity Alert: <strong id="alertStatus">Waiting...</strong></p>
+        </section>
+
+        <section class="card" id="systemSummary">
+            <h2>Live System Summary</h2>
+            <p id="summaryPower">Waiting for power data...</p>
+            <p id="summaryBattery">Waiting for battery data...</p>
+            <p id="summaryEnvironment">Waiting for environmental data...</p>
+            <p id="summarySaving">Waiting for system status...</p>
+            <p id="lastUpdate">Last update: --</p>
+        </section>
+
+        <section class="card controls">
+            <h2>System Controls</h2>
+            <button onclick="sendCommand('SAVING_ON')">Enable Saving Mode</button>
+            <button onclick="sendCommand('SAVING_OFF')">Disable Saving Mode</button>
+        </section>
+
+        <section class="card" id="history">
+            <h2>Household Power History</h2>
+            <canvas id="powerChart"></canvas>
+        </section>
+
+        <section class="card" id="alerts">
+            <h2>Alerts & Recommendations</h2>
+            <div id="messageList">Waiting for messages...</div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
